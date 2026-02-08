@@ -1,0 +1,18 @@
+namespace: observability
+
+loki:
+  enabled: true
+  image: grafana/loki:2.9.8
+  replicas: 1
+  servicePort: 3100
+
+fluentBit:
+  enabled: true
+  image: fluent/fluent-bit:2.2.2
+
+prometheus:
+  enabled: true
+  image: prom/prometheus:v2.54.1
+  replicas: 1
+  servicePort: 9090
+  serviceType: ClusterIP
